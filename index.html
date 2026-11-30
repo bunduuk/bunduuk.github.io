@@ -21,25 +21,16 @@ description: Bunduuk (Apurva) makes small, tidy Mac apps and tools. Doddy, Drift
 <body>
 
 <header class="hero">
-  <svg class="art" viewBox="0 0 900 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="gt" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#157878" stop-opacity=".55"/>
-        <stop offset="1" stop-color="#3fb5ae" stop-opacity=".12"/>
-      </linearGradient>
-      <linearGradient id="go" x1="0" y1="1" x2="1" y2="0">
-        <stop offset="0" stop-color="#f08a3c" stop-opacity=".6"/>
-        <stop offset="1" stop-color="#f6c28b" stop-opacity=".15"/>
-      </linearGradient>
-    </defs>
-    <path d="M520 -20 C 640 40, 760 20, 940 110 L 940 -20 Z" fill="url(#gt)"/>
-    <circle cx="760" cy="150" r="130" fill="url(#go)"/>
-    <path d="M610 480 C 650 330, 780 300, 940 360 L 940 480 Z" fill="url(#gt)"/>
-    <rect x="640" y="210" width="110" height="110" rx="26" transform="rotate(18 695 265)" fill="none" stroke="#157878" stroke-opacity=".45" stroke-width="2"/>
-    <polygon points="820,290 880,390 760,390" fill="#f08a3c" fill-opacity=".35"/>
-    <circle cx="560" cy="90" r="9" fill="#f08a3c" fill-opacity=".8"/>
-    <circle cx="880" cy="60" r="5" fill="#157878" fill-opacity=".8"/>
-  </svg>
+  <div class="blobs" aria-hidden="true">
+    <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+    <svg class="shapes" viewBox="0 0 900 460" preserveAspectRatio="xMidYMid slice">
+      <rect x="650" y="190" width="120" height="120" rx="30" transform="rotate(18 710 250)" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+      <polygon points="830,300 890,400 770,400" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="570" cy="86" r="8" fill="#f08a3c"/>
+      <circle cx="870" cy="70" r="5" fill="currentColor" fill-opacity=".7"/>
+      <circle cx="600" cy="330" r="4" fill="#f08a3c" fill-opacity=".8"/>
+    </svg>
+  </div>
   <div class="wrap">
     <span class="eyebrow">bunduuk.github.io</span>
     <h1>Small apps,<br><span>made with taste.</span></h1>
@@ -47,7 +38,7 @@ description: Bunduuk (Apurva) makes small, tidy Mac apps and tools. Doddy, Drift
     <div class="pills">
       <a class="pill solid" href="#projects">See my projects</a>
       <a class="pill" href="https://github.com/bunduuk">GitHub</a>
-      <a class="pill" href="https://apurva.me">apurva.me</a>
+      <a class="pill" href="https://twitter.com/apurva_leo">Twitter</a>
     </div>
   </div>
 </header>
@@ -128,7 +119,7 @@ description: Bunduuk (Apurva) makes small, tidy Mac apps and tools. Doddy, Drift
     <h2>A bit about me</h2>
     <p class="sub">The short version.</p>
     <p>I like building things that feel finished: a clean menu bar icon, a sensible default, an update that just works. Doddy and Driftwall are designed and directed by me, and most of the code was written with Claude (Anthropic). Every build gets tested by hand on a real Mac before it goes out.</p>
-    <p>Away from the keyboard, "Bunduuk" is my alias on Steam and in Minecraft, where I love building things&hellip; and then blowing them up. <span class="wink">Henri</span> always ends up taking the burn. Hehehe.</p>
+    <p>When I'm not coding you'll find me on Steam or in Minecraft, where "Bunduuk" is my alias. I love building big, elaborate things there, and I'm not above knocking them down again afterwards.</p>
   </section>
 
 </main>
@@ -139,7 +130,6 @@ description: Bunduuk (Apurva) makes small, tidy Mac apps and tools. Doddy, Drift
       <div class="links">
         <a href="https://github.com/bunduuk">GitHub</a>
         <a href="https://twitter.com/apurva_leo">Twitter</a>
-        <a href="https://apurva.me">apurva.me</a>
       </div>
       <div>&copy; {{ site.time | date: "%Y" }} Bunduuk</div>
     </div>
