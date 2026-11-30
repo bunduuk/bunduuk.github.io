@@ -198,3 +198,31 @@ section[id] { scroll-margin-top: 24px; }
 .hero[data-ink="dark"]::after {
   background: linear-gradient(to top, rgba(246, 249, 248, .7) 0, rgba(246, 249, 248, .35) 38%, transparent 62%);
 }
+
+/* Driftwall tabs */
+.win .tabs { display: flex; gap: 18px; padding: 10px 16px 0; font-size: .85rem; color: var(--muted); font-weight: 600; }
+.win .tabs .on { color: var(--ink); box-shadow: 0 2px 0 var(--link); padding-bottom: 6px; }
+
+/* PantryChef phone */
+.row .body .win.phone { justify-self: start; }
+.win.phone { width: min(100%, 290px); padding: 9px; border-radius: 40px; }
+.phone .screen { position: relative; border-radius: 32px; background: var(--paper); border: 1px solid var(--rule); padding: 34px 16px 18px; font-size: .9rem; }
+.phone .island { position: absolute; top: 10px; left: 50%; width: 76px; height: 20px; margin-left: -38px; border-radius: 12px; background: var(--rule); }
+.ph-title { margin: 6px 0 10px; font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+.ph-sub { margin: 16px 0 6px; font-size: .8rem; font-weight: 700; color: var(--muted); }
+.ph-card { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: var(--win); border: 1px solid var(--rule); }
+.ph-card b { display: block; line-height: 1.2; }
+.ph-card small { color: var(--muted); font-size: .78rem; line-height: 1.3; display: block; margin-top: 2px; }
+.ph-list { list-style: none; margin: 0; padding: 0; }
+.ph-list li { display: flex; align-items: center; gap: 10px; padding: 7px 0; }
+.ph-list li + li { border-top: 1px solid var(--rule); }
+.ph-list em { margin-left: auto; font-style: normal; color: var(--muted); font-size: .85rem; }
+.dot { flex: none; width: 30px; height: 30px; border-radius: 50%; }
+.ph-card .dot { width: 42px; height: 42px; }
+.dot { background: radial-gradient(circle at 30% 26%, rgba(255,255,255,.75) 0, rgba(255,255,255,0) 42%), linear-gradient(145deg, var(--a), var(--b)); }
+.t1 { --a: #ffb074; --b: #f08a3c; }
+.t2 { --a: #ff9a82; --b: #ff5a45; }
+.t3 { --a: #e2c4f3; --b: #a869d4; }
+.t4 { --a: #fff3cf; --b: #f1d28c; }
+.t5 { --a: #fffaf0; --b: #e6d9bd; }
+.soon { font-weight: 500; color: var(--muted); }

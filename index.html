@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bunduuk: Mac apps by Apurva</title>
-  <meta name="description" content="Bunduuk is Apurva's home for Mac apps: Doddy, a download manager, and Driftwall, a 4K abstract wallpaper app.">
+  <title>Bunduuk: apps by Apurva</title>
+  <meta name="description" content="Bunduuk is Apurva's home for apps: Doddy, a Mac download manager, Driftwall, a 4K abstract wallpaper app, and PantryChef, an iPhone app that plans dinner from your pantry.">
   <meta name="theme-color" content="#0a3236">
-  <meta property="og:title" content="Bunduuk: Mac apps by Apurva">
-  <meta property="og:description" content="Doddy, a download manager, and Driftwall, a 4K abstract wallpaper app.">
+  <meta property="og:title" content="Bunduuk: apps by Apurva">
+  <meta property="og:description" content="Doddy, Driftwall and PantryChef: apps built by Apurva.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bunduuk.github.io/">
   <meta property="og:image" content="https://bunduuk.github.io/assets/og.jpg">
@@ -15,7 +15,7 @@
   <link rel="canonical" href="https://bunduuk.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=20261130c">
+  <link rel="stylesheet" href="assets/style.css?v=20261130d">
 </head>
 <body>
 
@@ -31,7 +31,7 @@
 
   <div class="hero-body">
     <h1>bunduuk</h1>
-    <p class="tagline">Mac apps by Apurva, built because I got tired of doing things by hand.</p>
+    <p class="tagline">Apps by Apurva, built because I got tired of doing things by hand.</p>
     <div class="wall-ctl">
       <button id="next-wall" type="button">Change wallpaper</button>
       <button id="save-wall" type="button" class="quiet">Save as 4K PNG</button>
@@ -62,9 +62,9 @@
           <div class="win doddy" aria-hidden="true">
             <div class="chrome"><i></i><i></i><i></i><span>Doddy</span></div>
             <ul class="files">
-              <li><span class="n">wallpapers-pack.zip</span><span class="s">1.2 GB</span><b style="--w:100%"><u></u></b></li>
-              <li><span class="n">lecture-04.mp4</span><span class="s">640 MB</span><b style="--w:72%"><u></u></b></li>
-              <li><span class="n">dataset.csv</span><span class="s">88 MB</span><b style="--w:38%"><u></u></b></li>
+              <li><span class="n">wallpapers-pack.zip</span><span class="s">1.2 GB, from Chrome</span><b style="--w:100%"><u></u></b></li>
+              <li><span class="n">lecture-04.mp4</span><span class="s">640 MB, from Edge</span><b style="--w:72%"><u></u></b></li>
+              <li><span class="n">dataset.csv</span><span class="s">88 MB, from Chrome</span><b style="--w:38%"><u></u></b></li>
             </ul>
           </div>
         </div>
@@ -84,12 +84,43 @@
             </p>
           </div>
           <div class="win drift" aria-hidden="true">
-            <div class="chrome"><i></i><i></i><i></i><span>Library</span></div>
+            <div class="chrome"><i></i><i></i><i></i><span>Driftwall</span></div>
+            <div class="tabs"><span class="on">Library</span><span>Styles</span><span>Settings</span></div>
             <div class="thumbs">
               <canvas data-thumb></canvas><canvas data-thumb></canvas><canvas data-thumb></canvas>
               <canvas data-thumb></canvas><canvas data-thumb></canvas><canvas data-thumb></canvas>
             </div>
-            <p class="foot">Changes when your Mac is plugged in</p>
+            <p class="foot">All 4K. Changes when your Mac is plugged in.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="row">
+        <header>
+          <h3>PantryChef</h3>
+          <p class="kind">iPhone app</p>
+        </header>
+        <div class="body">
+          <div class="text">
+            <p>An app that turns what's in your kitchen into dinner ideas. Photograph your food or scan a receipt, and PantryChef keeps your pantry up to date, suggests what to cook, and builds the shopping list. Share it with the person you shop with.</p>
+            <p class="links"><span class="soon">Source is not public yet. It will go on GitHub.</span></p>
+          </div>
+          <div class="win phone" aria-hidden="true">
+            <div class="screen">
+              <div class="island"></div>
+              <p class="ph-title">Tonight</p>
+              <div class="ph-card"><span class="dot t1"></span><div><b>Paneer butter masala</b><small>6 of 7 ingredients in your pantry</small></div></div>
+              <p class="ph-sub">Pantry</p>
+              <ul class="ph-list">
+                <li><span class="dot t2"></span>Tomatoes<em>6</em></li>
+                <li><span class="dot t3"></span>Onions<em>3</em></li>
+                <li><span class="dot t4"></span>Paneer<em>1 pack</em></li>
+              </ul>
+              <p class="ph-sub">Shopping list</p>
+              <ul class="ph-list">
+                <li><span class="dot t5"></span>Cream<em>1 pack</em></li>
+              </ul>
+            </div>
           </div>
         </div>
       </article>
@@ -126,6 +157,6 @@
   <p>&copy; 2026 Bunduuk</p>
 </footer>
 
-<script src="assets/wall.js?v=20261130c" defer></script>
+<script src="assets/wall.js?v=20261130d" defer></script>
 </body>
 </html>
