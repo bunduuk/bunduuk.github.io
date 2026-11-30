@@ -179,4 +179,14 @@
   } else if (win) {
     win.classList.add("go", "still");
   }
+
+  /* ---- hand-drawn notes draw themselves once, when they come into view ---- */
+  var draws = document.querySelectorAll("[data-draw]");
+  if (draws.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    Array.prototype.forEach.call(draws, function (d) { d.classList.add("armed"); });
+    var dio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); dio.unobserve(e.target); } });
+    }, { threshold: 0.7 });
+    Array.prototype.forEach.call(draws, function (d) { dio.observe(d); });
+  }
 })();

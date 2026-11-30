@@ -15,7 +15,7 @@
   <link rel="canonical" href="https://bunduuk.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=20261130d">
+  <link rel="stylesheet" href="assets/style.css?v=20261130e">
 </head>
 <body>
 
@@ -31,12 +31,16 @@
 
   <div class="hero-body">
     <h1>bunduuk</h1>
-    <p class="tagline">Apps by Apurva, built because I got tired of doing things by hand.</p>
+    <p class="tagline">Apps by Apurva, built because I got tired of doing things <span class="circled" data-draw>by hand<svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="ink" pathLength="1" d="M10 24 C 5 8, 34 3, 62 4 C 92 5, 99 22, 80 32 C 62 40, 22 41, 10 31 C 3 24, 8 13, 32 8"/></svg></span>.</p>
     <div class="wall-ctl">
       <button id="next-wall" type="button">Change wallpaper</button>
       <button id="save-wall" type="button" class="quiet">Save as 4K PNG</button>
-      <span id="wall-label" aria-live="polite">Teal and orange, fluid</span>
+      <p class="note hero-note" data-draw>
+        <svg class="arr" viewBox="0 0 100 60" aria-hidden="true"><path class="ink" pathLength="1" d="M92 40 C 70 54, 40 46, 14 28"/><path class="ink head" pathLength="1" d="M30 19 C 24 22, 18 25, 13 28 C 19 30, 24 34, 27 41"/></svg>
+        <span class="hand">go on, press it</span>
+      </p>
     </div>
+    <p id="wall-label" class="wall-label" aria-live="polite">Teal and orange, fluid</p>
   </div>
 </header>
 
@@ -47,18 +51,20 @@
     <div class="rows">
 
       <article class="row">
-        <header>
-          <h3>Doddy</h3>
-          <p class="kind">Mac app, with a Chrome and Edge extension</p>
-        </header>
-        <div class="body">
+        <div class="info">
+          <header>
+            <h3>Doddy</h3>
+            <p class="kind">Mac app, with a Chrome and Edge extension</p>
+          </header>
           <div class="text">
             <p>A download manager for the Mac, in the spirit of IDM and NDM. The extension catches downloads in your browser and hands them to the app. It is live on the Microsoft Edge Add-ons store.</p>
             <p class="links">
+              <a class="btn" href="https://github.com/bunduuk/doddy/releases/latest"><span class="ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></span>Download latest release</a>
               <a href="https://github.com/bunduuk/doddy">Source on GitHub</a>
-              <a href="https://github.com/bunduuk/doddy/releases/latest">Download latest release</a>
             </p>
           </div>
+        </div>
+        <div class="shot">
           <div class="win doddy" aria-hidden="true">
             <div class="chrome"><i></i><i></i><i></i><span>Doddy</span></div>
             <ul class="files">
@@ -67,22 +73,28 @@
               <li><span class="n">dataset.csv</span><span class="s">88 MB, from Chrome</span><b style="--w:38%"><u></u></b></li>
             </ul>
           </div>
+          <p class="note below" data-draw>
+            <svg class="arr" viewBox="0 0 100 60" aria-hidden="true"><path class="ink" pathLength="1" d="M14 56 C 10 36, 30 14, 66 10"/><path class="ink head" pathLength="1" d="M52 3 C 58 5, 63 8, 68 10 C 64 15, 61 20, 59 28"/></svg>
+            <span class="hand">the extension catches it in your browser</span>
+          </p>
         </div>
       </article>
 
       <article class="row">
-        <header>
-          <h3>Driftwall</h3>
-          <p class="kind">Mac menu bar app</p>
-        </header>
-        <div class="body">
+        <div class="info">
+          <header>
+            <h3>Driftwall</h3>
+            <p class="kind">Mac menu bar app</p>
+          </header>
           <div class="text">
             <p>A wallpaper app for people who love abstract art. It keeps a library of 4K wallpapers and changes them on a schedule you set, or when your Mac is plugged in. Styles run from geometric to fluid, and you can make your own.</p>
             <p class="links">
+              <a class="btn" href="https://github.com/bunduuk/driftwall/releases/latest"><span class="ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></span>Download latest release</a>
               <a href="https://github.com/bunduuk/driftwall">Source on GitHub</a>
-              <a href="https://github.com/bunduuk/driftwall/releases/latest">Download latest release</a>
             </p>
           </div>
+        </div>
+        <div class="shot">
           <div class="win drift" aria-hidden="true">
             <div class="chrome"><i></i><i></i><i></i><span>Driftwall</span></div>
             <div class="tabs"><span class="on">Library</span><span>Styles</span><span>Settings</span></div>
@@ -92,19 +104,25 @@
             </div>
             <p class="foot">All 4K. Changes when your Mac is plugged in.</p>
           </div>
+          <p class="note below flip" data-draw>
+            <svg class="arr" viewBox="0 0 100 60" aria-hidden="true"><path class="ink" pathLength="1" d="M14 56 C 10 36, 30 14, 66 10"/><path class="ink head" pathLength="1" d="M52 3 C 58 5, 63 8, 68 10 C 64 15, 61 20, 59 28"/></svg>
+            <span class="hand">drawn by the same code as the wallpaper at the top</span>
+          </p>
         </div>
       </article>
 
       <article class="row">
-        <header>
-          <h3>PantryChef</h3>
-          <p class="kind">iPhone app</p>
-        </header>
-        <div class="body">
+        <div class="info">
+          <header>
+            <h3>PantryChef</h3>
+            <p class="kind">iPhone app</p>
+          </header>
           <div class="text">
             <p>An app that turns what's in your kitchen into dinner ideas. Photograph your food or scan a receipt, and PantryChef keeps your pantry up to date, suggests what to cook, and builds the shopping list. Share it with the person you shop with.</p>
             <p class="links"><span class="soon">Source is not public yet. It will go on GitHub.</span></p>
           </div>
+        </div>
+        <div class="shot">
           <div class="win phone" aria-hidden="true">
             <div class="screen">
               <div class="island"></div>
@@ -122,18 +140,25 @@
               </ul>
             </div>
           </div>
+          <p class="note side" data-draw>
+            <svg class="arr arr-left" viewBox="0 0 100 60" aria-hidden="true"><path class="ink" pathLength="1" d="M92 40 C 70 54, 40 46, 14 28"/><path class="ink head" pathLength="1" d="M30 19 C 24 22, 18 25, 13 28 C 19 30, 24 34, 27 41"/></svg>
+            <svg class="arr arr-up" viewBox="0 0 100 60" aria-hidden="true"><path class="ink" pathLength="1" d="M14 56 C 10 36, 30 14, 66 10"/><path class="ink head" pathLength="1" d="M52 3 C 58 5, 63 8, 68 10 C 64 15, 61 20, 59 28"/></svg>
+            <span class="hand">what to cook tonight, from food you already have</span>
+          </p>
         </div>
       </article>
 
-      <article class="row">
-        <header>
-          <h3>AltStore source</h3>
-          <p class="kind">For iPhone</p>
-        </header>
-        <div class="body">
+      <article class="row solo">
+        <div class="info">
+          <header>
+            <h3>AltStore source</h3>
+            <p class="kind">For iPhone</p>
+          </header>
           <div class="text">
             <p>My own source for AltStore, for installing apps on an iPhone without the App Store.</p>
-            <p class="links"><a href="https://bunduuk.github.io/altstore-source/">Open the source page</a></p>
+            <p class="links">
+              <a class="btn" href="https://bunduuk.github.io/altstore-source/"><span class="ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></span>Open the source page</a>
+            </p>
           </div>
         </div>
       </article>
@@ -144,9 +169,13 @@
   <section id="about" class="block">
     <h2>About</h2>
     <div class="prose">
+      <p class="note greet" data-draw>
+        <span class="hand">hello!</span>
+        <svg class="arr" viewBox="0 0 70 60" aria-hidden="true"><path class="ink" pathLength="1" d="M8 6 C 34 4, 52 20, 46 48"/><path class="ink head" pathLength="1" d="M35 36 C 39 40, 43 45, 46 51 C 52 45, 56 41, 61 37"/></svg>
+      </p>
       <p class="lead">I'm Apurva. Bunduuk is the name I use on Steam, in Minecraft and here.</p>
       <p>I design these apps and decide how they behave. Claude writes most of the code, and I test every build by hand on my own Mac before it goes out.</p>
-      <p>In Minecraft I like building big things and then blowing them up.</p>
+      <p>In Minecraft I like building big things and then <span class="squig" data-draw>blowing them up<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path class="ink" pathLength="1" d="M2 6 C 12 1, 20 9, 32 4 S 52 8, 64 3 S 86 8, 98 4"/></svg></span>.</p>
       <p class="links"><a href="https://github.com/bunduuk">GitHub</a> <a href="https://twitter.com/apurva_leo">Twitter</a></p>
     </div>
   </section>
@@ -157,6 +186,6 @@
   <p>&copy; 2026 Bunduuk</p>
 </footer>
 
-<script src="assets/wall.js?v=20261130d" defer></script>
+<script src="assets/wall.js?v=20261130e" defer></script>
 </body>
 </html>
