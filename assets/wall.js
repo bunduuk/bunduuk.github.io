@@ -140,22 +140,43 @@
     });
   }
 
-  /* ---- little library strip in the Driftwall row ---- */
-  var thumbs = document.querySelectorAll("canvas[data-thumb]");
-  Array.prototype.forEach.call(thumbs, function (c, i) {
-    var specs = [[0, "fluid", 11], [1, "geometric", 23], [4, "fluid", 5], [3, "geometric", 41]];
-    var sp = specs[i % specs.length];
-    render(c, 320, 200, sp[0], sp[1], sp[2]);
+  /* ---- save the current wallpaper as a real 4K PNG ---- */
+  var saveBtn = document.getElementById("save-wall");
+  var labelTimer;
+  if (saveBtn && hero) saveBtn.addEventListener("click", function () {
+    var c = document.createElement("canvas");
+    render(c, 3840, 2160, state.pal, state.style, state.seed);
+    c.toBlob(function (blob) {
+      if (!blob) { label.textContent = "Could not save this wallpaper. Try Change wallpaper first."; return; }
+      var url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url;
+      a.download = "bunduuk-" + PALETTES[state.pal].name.toLowerCase().replace(/[^a-z]+/g, "-") + "-" + state.style + ".png";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      label.textContent = "Saved 3840 by 2160 PNG";
+      clearTimeout(labelTimer);
+      labelTimer = setTimeout(function () {
+        label.textContent = PALETTES[state.pal].name + ", " + (state.style === "geometric" ? "geometric" : "fluid");
+      }, 3500);
+    }, "image/png");
   });
 
-  /* ---- Doddy's download bar fills once when it scrolls into view ---- */
-  var bar = document.querySelector(".bar");
-  if (bar && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  /* ---- library thumbnails in the Driftwall window ---- */
+  var thumbs = document.querySelectorAll("canvas[data-thumb]");
+  var specs = [[0, "fluid", 11], [1, "geometric", 23], [4, "fluid", 5], [3, "geometric", 41], [2, "fluid", 8], [5, "geometric", 3]];
+  Array.prototype.forEach.call(thumbs, function (c, i) {
+    var sp = specs[i % specs.length];
+    render(c, 360, 225, sp[0], sp[1], sp[2]);
+  });
+
+  /* ---- Doddy's window: the bars fill once when it scrolls into view ---- */
+  var win = document.querySelector(".win.doddy");
+  if (win && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { bar.classList.add("go"); io.disconnect(); } });
-    }, { threshold: 0.6 });
-    io.observe(bar);
-  } else if (bar) {
-    bar.classList.add("go");
+      es.forEach(function (e) { if (e.isIntersecting) { win.classList.add("go"); io.disconnect(); } });
+    }, { threshold: 0.5 });
+    io.observe(win);
+  } else if (win) {
+    win.classList.add("go", "still");
   }
 })();

@@ -10,9 +10,12 @@
   <meta property="og:description" content="Doddy, a download manager, and Driftwall, a 4K abstract wallpaper app.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bunduuk.github.io/">
+  <meta property="og:image" content="https://bunduuk.github.io/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://bunduuk.github.io/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=20261130">
+  <link rel="stylesheet" href="assets/style.css?v=20261130c">
 </head>
 <body>
 
@@ -31,6 +34,7 @@
     <p class="tagline">Mac apps by Apurva, built because I got tired of doing things by hand.</p>
     <div class="wall-ctl">
       <button id="next-wall" type="button">Change wallpaper</button>
+      <button id="save-wall" type="button" class="quiet">Save as 4K PNG</button>
       <span id="wall-label" aria-live="polite">Teal and orange, fluid</span>
     </div>
   </div>
@@ -43,36 +47,63 @@
     <div class="rows">
 
       <article class="row">
-        <h3>Doddy</h3>
+        <header>
+          <h3>Doddy</h3>
+          <p class="kind">Mac app, with a Chrome and Edge extension</p>
+        </header>
         <div class="body">
-          <p>A download manager for the Mac, in the spirit of IDM and NDM. A Swift app plus a Chrome and Edge extension that hands your browser downloads over to it. The extension is live on the Microsoft Edge Add-ons store.</p>
-          <div class="bar" aria-hidden="true"><i></i></div>
-          <p class="links">
-            <a href="https://github.com/bunduuk/doddy">Source on GitHub</a>
-            <a href="https://github.com/bunduuk/doddy/releases/latest">Download latest release</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="row">
-        <h3>Driftwall</h3>
-        <div class="body">
-          <p>A wallpaper app for people who love abstract art. It keeps a library of 4K wallpapers and changes them on a schedule you set, or when your Mac is plugged in. Styles run from geometric to fluid, and you can make your own.</p>
-          <div class="strip" aria-hidden="true">
-            <canvas data-thumb></canvas><canvas data-thumb></canvas><canvas data-thumb></canvas><canvas data-thumb></canvas>
+          <div class="text">
+            <p>A download manager for the Mac, in the spirit of IDM and NDM. The extension catches downloads in your browser and hands them to the app. It is live on the Microsoft Edge Add-ons store.</p>
+            <p class="links">
+              <a href="https://github.com/bunduuk/doddy">Source on GitHub</a>
+              <a href="https://github.com/bunduuk/doddy/releases/latest">Download latest release</a>
+            </p>
           </div>
-          <p class="links">
-            <a href="https://github.com/bunduuk/driftwall">Source on GitHub</a>
-            <a href="https://github.com/bunduuk/driftwall/releases/latest">Download latest release</a>
-          </p>
+          <div class="win doddy" aria-hidden="true">
+            <div class="chrome"><i></i><i></i><i></i><span>Doddy</span></div>
+            <ul class="files">
+              <li><span class="n">wallpapers-pack.zip</span><span class="s">1.2 GB</span><b style="--w:100%"><u></u></b></li>
+              <li><span class="n">lecture-04.mp4</span><span class="s">640 MB</span><b style="--w:72%"><u></u></b></li>
+              <li><span class="n">dataset.csv</span><span class="s">88 MB</span><b style="--w:38%"><u></u></b></li>
+            </ul>
+          </div>
         </div>
       </article>
 
       <article class="row">
-        <h3>AltStore source</h3>
+        <header>
+          <h3>Driftwall</h3>
+          <p class="kind">Mac menu bar app</p>
+        </header>
         <div class="body">
-          <p>My own source for AltStore, for installing apps on an iPhone without the App Store.</p>
-          <p class="links"><a href="https://bunduuk.github.io/altstore-source/">Open the source page</a></p>
+          <div class="text">
+            <p>A wallpaper app for people who love abstract art. It keeps a library of 4K wallpapers and changes them on a schedule you set, or when your Mac is plugged in. Styles run from geometric to fluid, and you can make your own.</p>
+            <p class="links">
+              <a href="https://github.com/bunduuk/driftwall">Source on GitHub</a>
+              <a href="https://github.com/bunduuk/driftwall/releases/latest">Download latest release</a>
+            </p>
+          </div>
+          <div class="win drift" aria-hidden="true">
+            <div class="chrome"><i></i><i></i><i></i><span>Library</span></div>
+            <div class="thumbs">
+              <canvas data-thumb></canvas><canvas data-thumb></canvas><canvas data-thumb></canvas>
+              <canvas data-thumb></canvas><canvas data-thumb></canvas><canvas data-thumb></canvas>
+            </div>
+            <p class="foot">Changes when your Mac is plugged in</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="row">
+        <header>
+          <h3>AltStore source</h3>
+          <p class="kind">For iPhone</p>
+        </header>
+        <div class="body">
+          <div class="text">
+            <p>My own source for AltStore, for installing apps on an iPhone without the App Store.</p>
+            <p class="links"><a href="https://bunduuk.github.io/altstore-source/">Open the source page</a></p>
+          </div>
         </div>
       </article>
 
@@ -82,7 +113,7 @@
   <section id="about" class="block">
     <h2>About</h2>
     <div class="prose">
-      <p>I'm Apurva. Bunduuk is the name I use on Steam, in Minecraft and here.</p>
+      <p class="lead">I'm Apurva. Bunduuk is the name I use on Steam, in Minecraft and here.</p>
       <p>I design these apps and decide how they behave. Claude writes most of the code, and I test every build by hand on my own Mac before it goes out.</p>
       <p>In Minecraft I like building big things and then blowing them up.</p>
       <p class="links"><a href="https://github.com/bunduuk">GitHub</a> <a href="https://twitter.com/apurva_leo">Twitter</a></p>
@@ -95,6 +126,6 @@
   <p>&copy; 2026 Bunduuk</p>
 </footer>
 
-<script src="assets/wall.js?v=20261130" defer></script>
+<script src="assets/wall.js?v=20261130c" defer></script>
 </body>
 </html>
