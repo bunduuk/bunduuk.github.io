@@ -1,12 +1,13 @@
-## Welcome to GitHub Page of Bunduuk!
+# bunduuk.github.io
 
-Hi, "Bunduuk" is the alias name taken up by me in Steam! I also play Minecraft with the same alias name, I love to make things in Minecraft, also destroy it "Henri" is the one taking the burnt every time (Hehehe).
+Personal site for Bunduuk (Apurva): <https://bunduuk.github.io>
 
-### Project links:
+A plain Jekyll page with a hand-written `index.html` and `assets/style.css`. No theme, no JavaScript. It follows the system light or dark setting.
 
+## Projects
+
+* [Doddy](https://github.com/bunduuk/doddy), a download manager for the Mac
+* [Driftwall](https://github.com/bunduuk/driftwall), a 4K abstract wallpaper app for the Mac
 * [AltStore Source](https://bunduuk.github.io/altstore-source/)
 
-## You can find me at:
-[Twitter](https://twitter.com/apurva_leo)
-and
-[apurva.me](https://apurva.me)
+Find me at [Twitter](https://twitter.com/apurva_leo) and [apurva.me](https://apurva.me).

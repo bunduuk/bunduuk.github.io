@@ -1,0 +1,150 @@
+---
+layout: null
+title: Bunduuk
+description: Bunduuk (Apurva) makes small, tidy Mac apps and tools. Doddy, Driftwall and an AltStore source live here.
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bunduuk · Apps, tools and a bit of Minecraft</title>
+  <meta name="description" content="{{ page.description }}">
+  <meta name="theme-color" content="#157878">
+  <meta property="og:title" content="Bunduuk">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bunduuk.github.io/">
+  <link rel="canonical" href="https://bunduuk.github.io/">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+
+<header class="hero">
+  <svg class="art" viewBox="0 0 900 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="gt" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#157878" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#3fb5ae" stop-opacity=".12"/>
+      </linearGradient>
+      <linearGradient id="go" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#f08a3c" stop-opacity=".6"/>
+        <stop offset="1" stop-color="#f6c28b" stop-opacity=".15"/>
+      </linearGradient>
+    </defs>
+    <path d="M520 -20 C 640 40, 760 20, 940 110 L 940 -20 Z" fill="url(#gt)"/>
+    <circle cx="760" cy="150" r="130" fill="url(#go)"/>
+    <path d="M610 480 C 650 330, 780 300, 940 360 L 940 480 Z" fill="url(#gt)"/>
+    <rect x="640" y="210" width="110" height="110" rx="26" transform="rotate(18 695 265)" fill="none" stroke="#157878" stroke-opacity=".45" stroke-width="2"/>
+    <polygon points="820,290 880,390 760,390" fill="#f08a3c" fill-opacity=".35"/>
+    <circle cx="560" cy="90" r="9" fill="#f08a3c" fill-opacity=".8"/>
+    <circle cx="880" cy="60" r="5" fill="#157878" fill-opacity=".8"/>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow">bunduuk.github.io</span>
+    <h1>Small apps,<br><span>made with taste.</span></h1>
+    <p class="lede">Hi, I'm Bunduuk (Apurva). I make tidy little tools for the Mac, mostly because I got fed up with doing things by hand. Abstract art, fast downloads and a dash of Minecraft.</p>
+    <div class="pills">
+      <a class="pill solid" href="#projects">See my projects</a>
+      <a class="pill" href="https://github.com/bunduuk">GitHub</a>
+      <a class="pill" href="https://apurva.me">apurva.me</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <p class="sub">Things I've built and shipped. Both Mac apps are open on GitHub.</p>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="swatch">
+          <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="120" fill="#157878"/>
+            <circle cx="320" cy="30" r="70" fill="#f08a3c" fill-opacity=".85"/>
+            <path d="M0 120 C 90 40, 190 110, 400 60 L 400 120 Z" fill="#0d5555"/>
+            <path d="M60 36 L 60 78 M 44 64 L 60 80 L 76 64" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Doddy</h3>
+        <div class="tags"><span class="tag">macOS</span><span class="tag warm">Chrome &amp; Edge</span></div>
+        <p>A fast, no-nonsense download manager for the Mac, in the spirit of IDM and NDM. A native Swift app paired with a browser extension that catches your downloads.</p>
+        <ul>
+          <li>Grabs downloads straight from the browser</li>
+          <li>Live on the Microsoft Edge Add-ons store</li>
+          <li>Checks for updates on its own</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/bunduuk/doddy">Source</a>
+          <a href="https://github.com/bunduuk/doddy/releases/latest">Download</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="swatch">
+          <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="dw" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f08a3c"/>
+                <stop offset="1" stop-color="#157878"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="120" fill="url(#dw)"/>
+            <path d="M-10 90 C 80 20, 160 130, 250 60 S 380 40, 420 70 L 420 130 L -10 130 Z" fill="#fff" fill-opacity=".22"/>
+            <circle cx="90" cy="40" r="26" fill="#fff" fill-opacity=".3"/>
+            <polygon points="300,20 350,100 250,100" fill="#0d5555" fill-opacity=".45"/>
+          </svg>
+        </div>
+        <h3>Driftwall</h3>
+        <div class="tags"><span class="tag">macOS</span><span class="tag warm">Menu bar</span></div>
+        <p>A wallpaper app for people who love abstract art. It keeps a library of 4K wallpapers and swaps them on a schedule you set, or whenever the Mac is plugged in.</p>
+        <ul>
+          <li>Styles from geometric to fluid abstract, plus your own</li>
+          <li>Built-in upscaling and optional AI generation</li>
+          <li>Sleeps when idle: no CPU or GPU while it's in the background</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/bunduuk/driftwall">Source</a>
+          <a href="https://github.com/bunduuk/driftwall/releases/latest">Download</a>
+        </div>
+      </article>
+
+      <article class="card wide">
+        <h3>AltStore Source</h3>
+        <div class="tags"><span class="tag">iOS</span></div>
+        <p>My own source for AltStore, so apps can be sideloaded straight onto an iPhone.</p>
+        <div class="links">
+          <a href="https://bunduuk.github.io/altstore-source/">Open the source</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>A bit about me</h2>
+    <p class="sub">The short version.</p>
+    <p>I like building things that feel finished: a clean menu bar icon, a sensible default, an update that just works. Doddy and Driftwall are designed and directed by me, and most of the code was written with Claude (Anthropic). Every build gets tested by hand on a real Mac before it goes out.</p>
+    <p>Away from the keyboard, "Bunduuk" is my alias on Steam and in Minecraft, where I love building things&hellip; and then blowing them up. <span class="wink">Henri</span> always ends up taking the burn. Hehehe.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div class="links">
+        <a href="https://github.com/bunduuk">GitHub</a>
+        <a href="https://twitter.com/apurva_leo">Twitter</a>
+        <a href="https://apurva.me">apurva.me</a>
+      </div>
+      <div>&copy; {{ site.time | date: "%Y" }} Bunduuk</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
