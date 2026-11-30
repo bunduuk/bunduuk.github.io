@@ -100,7 +100,7 @@
 
   /* ---- hero ---- */
   var hero = document.getElementById("hero");
-  var layers = hero ? hero.querySelectorAll("canvas") : [];
+  var layers = hero ? hero.querySelectorAll(":scope > canvas") : [];
   var btn = document.getElementById("next-wall");
   var label = document.getElementById("wall-label");
   var state = { pal: 0, style: "fluid", seed: 11, front: 0 };
@@ -110,7 +110,14 @@
     return [Math.round(hero.clientWidth * dpr), Math.round(hero.clientHeight * dpr)];
   }
 
+  var screen = document.querySelector(".doodle-screen");
+  function paintScreen(flash) {
+    if (!screen) return;
+    render(screen, 640, 400, state.pal, state.style, state.seed);
+    if (flash) { screen.classList.remove("flash"); void screen.offsetWidth; screen.classList.add("flash"); }
+  }
   function show(animate) {
+    paintScreen(animate);
     var s = size(), back = animate ? 1 - state.front : state.front;
     render(layers[back], s[0], s[1], state.pal, state.style, state.seed);
     if (animate) {
@@ -134,6 +141,7 @@
       state.seed = Math.floor(Math.random() * 1e6);
       show(true);
     });
+    if (screen && btn) screen.addEventListener("click", function () { btn.click(); });
     var t;
     window.addEventListener("resize", function () {
       clearTimeout(t); t = setTimeout(function () { show(false); }, 200);
