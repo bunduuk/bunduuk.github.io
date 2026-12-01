@@ -332,3 +332,6 @@ section[id] { scroll-margin-top: 24px; }
 .armed .ink.fill { fill-opacity: 0; }
 .armed.in .ink.fill { fill-opacity: 1; transition: stroke-dashoffset 1.2s ease 1.2s, fill-opacity .4s ease 2s; }
 @media (max-width: 900px) { .doodle { top: 86px; width: min(62vw, 340px); } .doodle-note { display: none; } }
+/* short landscape screens (phones turned sideways): no room for the drawing */
+@media (max-height: 560px) and (orientation: landscape) { .doodle { display: none; } }
+.wall-ctl button:disabled { opacity: .6; cursor: progress; }

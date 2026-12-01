@@ -89,6 +89,7 @@
   function render(canvas, w, h, palIdx, style, seed) {
     canvas.width = w; canvas.height = h;
     var ctx = canvas.getContext("2d"), r = rng(seed), pal = PALETTES[palIdx];
+    if (!ctx) return false;
     (style === "geometric" ? geometric : fluid)(ctx, w, h, pal, r);
     ctx.globalAlpha = 0.07;
     ctx.fillStyle = grainPattern(ctx);
@@ -96,6 +97,7 @@
     ctx.fillRect(0, 0, w, h);
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 1;
+    return true;
   }
 
   /* ---- hero ---- */
@@ -116,9 +118,13 @@
     render(screen, 640, 400, state.pal, state.style, state.seed);
     if (flash) { screen.classList.remove("flash"); void screen.offsetWidth; screen.classList.add("flash"); }
   }
-  function show(animate) {
-    paintScreen(animate);
-    var s = size(), back = animate ? 1 - state.front : state.front;
+  var drawn = "";
+  function show(animate, onlyIfResized) {
+    var s = size(), key = s[0] + "x" + s[1];
+    if (onlyIfResized && key === drawn) return; /* phones fire resize when the address bar slides */
+    drawn = key;
+    if (!onlyIfResized) paintScreen(animate);
+    var back = animate ? 1 - state.front : state.front;
     render(layers[back], s[0], s[1], state.pal, state.style, state.seed);
     if (animate) {
       layers[back].classList.add("on");
@@ -144,38 +150,58 @@
     if (screen && btn) screen.addEventListener("click", function () { btn.click(); });
     var t;
     window.addEventListener("resize", function () {
-      clearTimeout(t); t = setTimeout(function () { show(false); }, 200);
+      clearTimeout(t); t = setTimeout(function () { show(false, true); }, 200);
     });
   }
 
   /* ---- save the current wallpaper as a real 4K PNG ---- */
   var saveBtn = document.getElementById("save-wall");
   var labelTimer;
+  function say(t) { if (label) label.textContent = t; }
   if (saveBtn && hero) saveBtn.addEventListener("click", function () {
+    if (saveBtn.disabled) return;
+    saveBtn.disabled = true;
+    say("Saving 4K PNG");
+    /* let the label paint before the heavy 4K draw */
+    setTimeout(function () {
     var c = document.createElement("canvas");
-    render(c, 3840, 2160, state.pal, state.style, state.seed);
+    if (!render(c, 3840, 2160, state.pal, state.style, state.seed) || !c.toBlob) {
+      saveBtn.disabled = false; say("Could not save this wallpaper. Try again."); return;
+    }
     c.toBlob(function (blob) {
-      if (!blob) { label.textContent = "Could not save this wallpaper. Try Change wallpaper first."; return; }
+      saveBtn.disabled = false;
+      c.width = c.height = 0; /* free the 33 MB canvas right away */
+      if (!blob) { say("Could not save this wallpaper. Try again."); return; }
       var url = URL.createObjectURL(blob), a = document.createElement("a");
       a.href = url;
       a.download = "bunduuk-" + PALETTES[state.pal].name.toLowerCase().replace(/[^a-z]+/g, "-") + "-" + state.style + ".png";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-      label.textContent = "Saved 3840 by 2160 PNG";
+      say("Saved 3840 by 2160 PNG");
       clearTimeout(labelTimer);
       labelTimer = setTimeout(function () {
-        label.textContent = PALETTES[state.pal].name + ", " + (state.style === "geometric" ? "geometric" : "fluid");
+        say(PALETTES[state.pal].name + ", " + (state.style === "geometric" ? "geometric" : "fluid"));
       }, 3500);
     }, "image/png");
+    }, 30);
   });
 
   /* ---- library thumbnails in the Driftwall window ---- */
   var thumbs = document.querySelectorAll("canvas[data-thumb]");
   var specs = [[0, "fluid", 11], [1, "geometric", 23], [4, "fluid", 5], [3, "geometric", 41], [2, "fluid", 8], [5, "geometric", 3]];
-  Array.prototype.forEach.call(thumbs, function (c, i) {
-    var sp = specs[i % specs.length];
-    render(c, 360, 225, sp[0], sp[1], sp[2]);
-  });
+  function drawThumbs() {
+    Array.prototype.forEach.call(thumbs, function (c, i) {
+      var sp = specs[i % specs.length];
+      render(c, 360, 225, sp[0], sp[1], sp[2]);
+    });
+  }
+  /* draw them just before they scroll into view, not during page load */
+  if (thumbs.length && "IntersectionObserver" in window) {
+    var tio = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { tio.disconnect(); drawThumbs(); }
+    }, { rootMargin: "600px 0px" });
+    tio.observe(thumbs[0].closest(".win") || thumbs[0]);
+  } else drawThumbs();
 
   /* ---- Doddy's window: the bars fill once when it scrolls into view ---- */
   var win = document.querySelector(".win.doddy");
