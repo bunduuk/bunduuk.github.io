@@ -15,7 +15,7 @@
   <link rel="canonical" href="https://bunduuk.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=20261201a">
+  <link rel="stylesheet" href="assets/style.css?v=20261204a">
 </head>
 <body>
 
@@ -105,10 +105,11 @@
         <div class="info">
           <header>
             <h3>Driftwall</h3>
-            <p class="kind">Mac menu bar app</p>
+            <p class="kind">Mac menu bar app, with an iPhone app in progress</p>
           </header>
           <div class="text">
-            <p>A wallpaper app for people who love abstract art. It keeps a library of 4K wallpapers and changes them on a schedule you set, or when your Mac is plugged in. Styles run from geometric to fluid, and you can make your own.</p>
+            <p>A wallpaper app for people who love abstract art. It keeps a library of 4K wallpapers and changes them on a timer, when your Mac is plugged in, or when it wakes. Pick styles from geometric to fluid, or make your own, and it learns from what you keep.</p>
+            <p>It can also make AI wallpapers from your own words, share wallpapers with your household, and update itself from GitHub. The iPhone app gets the same wallpapers from your Mac, cut to fit the phone's screen.</p>
             <p class="links">
               <a class="btn" href="https://github.com/bunduuk/driftwall/releases/latest"><span class="ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></span>Download latest release</a>
               <a href="https://github.com/bunduuk/driftwall">Source on GitHub</a>
@@ -169,6 +170,35 @@
         </div>
       </article>
 
+      <article class="row">
+        <div class="info">
+          <header>
+            <h3>Sleep Timer</h3>
+            <p class="kind">Mac menu bar app</p>
+          </header>
+          <div class="text">
+            <p>Puts your Mac to sleep or shuts it down when a timer ends. Pick 30, 60 or 90 minutes, or type your own. A minute before the end it asks if you're still awake, so you can cancel or add 15 minutes.</p>
+            <p class="links"><span class="soon">Source is not public yet. It will go on GitHub.</span></p>
+          </div>
+        </div>
+        <div class="shot">
+          <div class="win sleep" aria-hidden="true">
+            <div class="mbar"><span class="mb-moon"></span><span>Fri 23:41</span></div>
+            <div class="st-panel">
+              <p class="st-head"><b>Sleep Timer</b><span>Quit</span></p>
+              <p class="st-switch"><span class="on">Sleep</span><span>Shut Down</span></p>
+              <p class="st-presets"><span style="--c:#7fd0c8"><b>30</b>min</span><span style="--c:#f9d45c"><b>60</b>min</span><span style="--c:#b9a7ff"><b>90</b>min</span></p>
+              <p class="st-custom"><span>Custom</span><i>45</i><small>min</small><em>Start</em></p>
+              <p class="st-note"><svg viewBox="0 0 30 26"><path d="M2.4 26 C 0 14.3, 13.5 5.2, 28.8 4.7 M20.4 0 L 28.8 4.7 L 23.4 13.5"/></svg><span>pick a time, then drift off</span></p>
+            </div>
+          </div>
+          <p class="note below flip" data-draw>
+            <svg class="arr" viewBox="0 0 100 60" aria-hidden="true"><path class="ink" pathLength="1" d="M14 56 C 10 36, 30 14, 66 10"/><path class="ink head" pathLength="1" d="M52 3 C 58 5, 63 8, 68 10 C 64 15, 61 20, 59 28"/></svg>
+            <span class="hand">lives in the menu bar, next to the clock</span>
+          </p>
+        </div>
+      </article>
+
       <article class="row solo">
         <div class="info">
           <header>
@@ -207,6 +237,6 @@
   <p>&copy; 2026 Bunduuk</p>
 </footer>
 
-<script src="assets/wall.js?v=20261201a" defer></script>
+<script src="assets/wall.js?v=20261204a" defer></script>
 </body>
 </html>
