@@ -363,3 +363,19 @@ section[id] { scroll-margin-top: 24px; }
 .st-note svg { flex: none; width: 30px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .st-note span { font-family: "Caveat", cursive; font-size: 1.3rem; line-height: 1; padding-top: 8px; transform: rotate(-2deg); }
 @media (prefers-color-scheme: dark) { .st-panel { border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 24px 48px -20px rgba(0, 0, 0, .9); } }
+
+/* ---------- Driftwall for iPhone ---------- */
+.dwp .screen { padding-bottom: 14px; }
+.dwp-now { display: flex; justify-content: center; }
+.dwp-now canvas { width: 52%; aspect-ratio: 240 / 420; border-radius: 18px; display: block; box-shadow: 0 12px 24px -14px rgba(0, 0, 0, .6); }
+.dwp-cap { margin: 8px 0 10px; text-align: center; font-size: .75rem; color: var(--muted); }
+.dwp-btns { display: flex; gap: 8px; margin: 0; font-size: .8rem; font-weight: 600; }
+.dwp-btns span { padding: 7px 12px; border-radius: 999px; background: var(--rule); color: var(--ink); }
+.dwp-btns .set { flex: 1; text-align: center; background: #f08a3c; color: #fff; }
+.dwp-sync { margin: 12px 0 8px; font-size: .72rem; color: var(--muted); }
+.dwp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.dwp-grid canvas { width: 100%; aspect-ratio: 240 / 420; border-radius: 10px; display: block; }
+.dwp-grid canvas:first-child { outline: 2px solid #f08a3c; outline-offset: -2px; }
+/* menu bar strip in the Sleep Timer picture: solid, so the page grid does not show through */
+.sleep .mbar { background: #e3e9e6; }
+@media (prefers-color-scheme: dark) { .sleep .mbar { background: #1a2a2c; } }

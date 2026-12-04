@@ -195,6 +195,15 @@
       render(c, 360, 225, sp[0], sp[1], sp[2]);
     });
   }
+  /* portrait ones in the iPhone app picture */
+  var pthumbs = document.querySelectorAll("canvas[data-pthumb]");
+  var pspecs = [[0, "fluid", 11], [0, "fluid", 11], [1, "geometric", 23], [4, "fluid", 5]];
+  function drawPhoneThumbs() {
+    Array.prototype.forEach.call(pthumbs, function (c) {
+      var sp = pspecs[+c.getAttribute("data-pthumb") % pspecs.length];
+      render(c, 240, 420, sp[0], sp[1], sp[2]);
+    });
+  }
   /* draw them just before they scroll into view, not during page load */
   if (thumbs.length && "IntersectionObserver" in window) {
     var tio = new IntersectionObserver(function (es) {
@@ -202,6 +211,12 @@
     }, { rootMargin: "600px 0px" });
     tio.observe(thumbs[0].closest(".win") || thumbs[0]);
   } else drawThumbs();
+  if (pthumbs.length && "IntersectionObserver" in window) {
+    var pio = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { pio.disconnect(); drawPhoneThumbs(); }
+    }, { rootMargin: "600px 0px" });
+    pio.observe(pthumbs[0].closest(".win") || pthumbs[0]);
+  } else drawPhoneThumbs();
 
   /* ---- Doddy's window: the bars fill once when it scrolls into view ---- */
   var win = document.querySelector(".win.doddy");
