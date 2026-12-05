@@ -371,7 +371,7 @@ section[id] { scroll-margin-top: 24px; }
 .dwp-cap { margin: 8px 0 10px; text-align: center; font-size: .75rem; color: var(--muted); }
 .dwp-btns { display: flex; gap: 8px; margin: 0; font-size: .8rem; font-weight: 600; }
 .dwp-btns span { padding: 7px 12px; border-radius: 999px; background: var(--rule); color: var(--ink); }
-.dwp-btns .set { flex: 1; text-align: center; background: #f08a3c; color: #fff; }
+.dwp-btns .set { flex: 1; text-align: center; background: #f08a3c; color: #2a1405; }
 .dwp-sync { margin: 12px 0 8px; font-size: .72rem; color: var(--muted); }
 .dwp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .dwp-grid canvas { width: 100%; aspect-ratio: 240 / 420; border-radius: 10px; display: block; }
@@ -379,3 +379,9 @@ section[id] { scroll-margin-top: 24px; }
 /* menu bar strip in the Sleep Timer picture: solid, so the page grid does not show through */
 .sleep .mbar { background: #e3e9e6; }
 @media (prefers-color-scheme: dark) { .sleep .mbar { background: #1a2a2c; } }
+
+/* Iru: moon in the menu bar with time left, moon by the name, colour bar under each preset */
+.mb-item { display: inline-flex; align-items: center; gap: 7px; }
+.st-head b { display: inline-flex; align-items: center; gap: 8px; }
+.st-moon { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset -5px -2px 0 0 #f9d45c; transform: rotate(-20deg); }
+.st-presets span::after { content: ""; width: 34%; height: 4px; margin-top: 6px; border-radius: 2px; background: var(--c); }

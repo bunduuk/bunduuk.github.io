@@ -118,7 +118,7 @@
     render(screen, 640, 400, state.pal, state.style, state.seed);
     if (flash) { screen.classList.remove("flash"); void screen.offsetWidth; screen.classList.add("flash"); }
   }
-  var drawn = "";
+  var drawn = "", freeT;
   function show(animate, onlyIfResized) {
     var s = size(), key = s[0] + "x" + s[1];
     if (onlyIfResized && key === drawn) return; /* phones fire resize when the address bar slides */
@@ -127,9 +127,13 @@
     var back = animate ? 1 - state.front : state.front;
     render(layers[back], s[0], s[1], state.pal, state.style, state.seed);
     if (animate) {
+      var old = layers[state.front];
       layers[back].classList.add("on");
-      layers[state.front].classList.remove("on");
+      old.classList.remove("on");
       state.front = back;
+      /* after the crossfade, free the hidden full-size layer */
+      clearTimeout(freeT);
+      freeT = setTimeout(function () { if (!old.classList.contains("on")) old.width = old.height = 1; }, 1200);
     } else {
       layers[back].classList.add("on");
     }
@@ -235,7 +239,8 @@
     Array.prototype.forEach.call(draws, function (d) { d.classList.add("armed"); });
     var dio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); dio.unobserve(e.target); } });
-    }, { threshold: 0.7 });
+    }, { threshold: 0, rootMargin: "0px 0px -12% 0px" });
+    /* threshold 0: a note that never fits 70% on screen (narrow or short windows) still appears */
     Array.prototype.forEach.call(draws, function (d) { dio.observe(d); });
   }
 })();

@@ -10,7 +10,7 @@ A static page: hand-written `index.html`, `assets/style.css` and `assets/wall.js
 * [Driftwall](https://github.com/bunduuk/driftwall), a 4K abstract wallpaper app for the Mac
 * [Driftwall for iPhone](https://github.com/bunduuk/driftwall/tree/main/iOS), the Mac's wallpapers cut to fit an iPhone (in progress)
 * PantryChef, an iPhone app that suggests dinner from what's in your pantry (source not public yet)
-* Sleep Timer, a Mac menu bar app that sleeps or shuts down the Mac after a timer (source not public yet)
+* [Iru](https://github.com/bunduuk/iru), a Mac menu bar sleep timer that sleeps or shuts down the Mac
 * [AltStore Source](https://bunduuk.github.io/altstore-source/)
 
 Find me on [Twitter](https://twitter.com/apurva_leo).
